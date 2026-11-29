@@ -1,36 +1,50 @@
 import axios from 'axios'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const TOKEN_KEY = 'acadia_token'
 
 const api = axios.create({
   baseURL: API_URL,
-  withCredentials: true, // required for Laravel Sanctum SPA auth
   headers: {
-    'Accept': 'application/json',
+    Accept: 'application/json',
     'Content-Type': 'application/json',
   },
 })
 
-// Get CSRF cookie before any state-changing request
-export async function getCsrfCookie() {
-  await api.get('/sanctum/csrf-cookie')
+// Attach Bearer token on every request
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY)
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
+
+export function saveToken(token) {
+  if (token) localStorage.setItem(TOKEN_KEY, token)
+  else localStorage.removeItem(TOKEN_KEY)
+}
+
+export function getToken() {
+  return localStorage.getItem(TOKEN_KEY)
+}
+
+export function clearToken() {
+  localStorage.removeItem(TOKEN_KEY)
 }
 
 // Auth
 export async function register(data) {
-  await getCsrfCookie()
   const res = await api.post('/api/v1/auth/register', data)
   return res.data
 }
 
 export async function login(data) {
-  await getCsrfCookie()
   const res = await api.post('/api/v1/auth/login', data)
   return res.data
 }
 
 export async function logout() {
-  await getCsrfCookie()
   const res = await api.post('/api/v1/auth/logout')
   return res.data
 }
@@ -42,7 +56,6 @@ export async function getMe() {
 
 // Profile
 export async function updateProfile(data) {
-  await getCsrfCookie()
   const res = await api.put('/api/v1/profile', data)
   return res.data
 }
