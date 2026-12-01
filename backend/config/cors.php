@@ -6,7 +6,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['https://acadia-eight.vercel.app'], // Felix's Vercel URL
+    'allowed_origins' => ['*'], // Felix's Vercel URL
 
     'allowed_origins_patterns' => [],
 
