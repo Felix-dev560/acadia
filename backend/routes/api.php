@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\InstitutionController;
+use App\Http\Controllers\Api\V1\ResourceController;
 
 Route::prefix('v1')->group(function () {
     
@@ -32,5 +33,8 @@ Route::prefix('v1')->group(function () {
         Route::post('/institutions', [InstitutionController::class, 'storeInstitution']);
         Route::post('/faculties', [InstitutionController::class, 'storeFaculty']);
         Route::post('/departments', [InstitutionController::class, 'storeDepartment']);
+
+        // Resources (Upload)
+        Route::post('/resources', [ResourceController::class, 'store']);
     });
 });
