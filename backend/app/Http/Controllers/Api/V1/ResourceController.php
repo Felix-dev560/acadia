@@ -6,10 +6,82 @@ use App\Http\Controllers\Controller;
 use App\Models\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Cloudinary\Cloudinary; // Using the native SDK directly
+use Cloudinary\Cloudinary; // Native SDK
 
 class ResourceController extends Controller
 {
+    // --- PUBLIC ENDPOINTS ---
+
+    public function index(Request $request)
+    {
+        // Start the query, only showing approved resources
+        $query = Resource::with(['user:id,name', 'institution:id,name', 'department:id,name'])
+            ->where('status', 'approved');
+
+        // Apply Filters
+        if ($request->has('institution_id')) {
+            $query->where('institution_id', $request->institution_id);
+        }
+        
+        if ($request->has('department_id')) {
+            $query->where('department_id', $request->department_id);
+        }
+        
+        if ($request->has('type')) {
+            $query->where('type', $request->type);
+        }
+
+        // Apply Search (Course Code or Title)
+        if ($request->has('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'ilike', "%{$search}%")
+                  ->orWhere('course_code', 'ilike', "%{$search}%");
+            });
+        }
+
+        // Paginate the results (15 per page) and sort by newest
+        $resources = $query->latest()->paginate(15);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Resources retrieved successfully',
+            'data' => $resources
+        ]);
+    }
+
+    public function show($id)
+    {
+        $resource = Resource::with(['user:id,name', 'institution:id,name', 'department:id,name'])
+            ->where('status', 'approved')
+            ->findOrFail($id);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Resource retrieved successfully',
+            'data' => $resource
+        ]);
+    }
+
+    public function download($id)
+    {
+        $resource = Resource::where('status', 'approved')->findOrFail($id);
+        
+        // Increment the download counter
+        $resource->increment('download_count');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Download link generated',
+            'data' => [
+                'file_url' => $resource->file_url,
+                'download_count' => $resource->download_count
+            ]
+        ]);
+    }
+
+    // --- PROTECTED ENDPOINTS (Requires Bearer Token) ---
+
     public function store(Request $request)
     {
         // 1. Validate the request

@@ -9,11 +9,17 @@ use App\Http\Controllers\Api\V1\ResourceController;
 Route::prefix('v1')->group(function () {
     
     // --- Public Routes ---
+    // Academic Hierarchy
     Route::get('/countries', [InstitutionController::class, 'countries']);
     Route::get('/institutions', [InstitutionController::class, 'institutions']);
     Route::get('/institutions/{id}/faculties', [InstitutionController::class, 'faculties']);
     Route::get('/faculties/{id}/departments', [InstitutionController::class, 'departments']);
     Route::get('/academic-levels', [InstitutionController::class, 'academicLevels']);
+
+    // Resource Feed (Publicly viewable)
+    Route::get('/resources', [ResourceController::class, 'index']);
+    Route::get('/resources/{id}', [ResourceController::class, 'show']);
+    Route::get('/resources/{id}/download', [ResourceController::class, 'download']);
 
     // --- Auth Routes ---
     Route::post('/auth/register', [AuthController::class, 'register']);
@@ -34,7 +40,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/faculties', [InstitutionController::class, 'storeFaculty']);
         Route::post('/departments', [InstitutionController::class, 'storeDepartment']);
 
-        // Resources (Upload)
+        // Resource Upload
         Route::post('/resources', [ResourceController::class, 'store']);
     });
 });
