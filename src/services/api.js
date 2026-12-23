@@ -20,6 +20,12 @@ api.interceptors.request.use((config) => {
   return config
 })
 
+// No response at all: say which address failed instead of just "Network Error"
+api.interceptors.response.use(undefined, (error) => {
+  if (!error.response) error.message = `Cannot reach the server at ${API_URL}`
+  return Promise.reject(error)
+})
+
 export function saveToken(token) {
   if (token) localStorage.setItem(TOKEN_KEY, token)
   else localStorage.removeItem(TOKEN_KEY)
