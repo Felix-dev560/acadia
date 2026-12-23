@@ -134,7 +134,7 @@ export default function AuthPage() {
                 onChange={handleChange}
                 required
                 className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                placeholder="you@example.com"
+                placeholder="Enter your email"
               />
             </div>
 
@@ -148,7 +148,7 @@ export default function AuthPage() {
                 required
                 minLength={8}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                placeholder="••••••••"
+                placeholder="Enter your password"
               />
             </div>
 
@@ -163,7 +163,7 @@ export default function AuthPage() {
                   required={!isLogin}
                   minLength={8}
                   className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                  placeholder="••••••••"
+                  placeholder="Confirm your password"
                 />
               </div>
             )}
