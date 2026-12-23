@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from './context/authcontext.jsx'
 import AuthPage from './pages/auth.jsx'
 import Dashboard from './pages/dashboard.jsx'
+import Library from './pages/library.jsx'
 
 function PrivateRoute({ children }) {
   const { user, loading } = useAuth()
@@ -46,6 +47,7 @@ export default function App() {
           </PrivateRoute>
         }
       />
+      <Route path="/library" element={<Library />} />
       <Route path="*" element={<Navigate to="/auth" replace />} />
     </Routes>
   )

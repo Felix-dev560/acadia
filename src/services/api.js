@@ -87,3 +87,21 @@ export async function getAcademicLevels() {
 }
 
 export default api
+
+// Resource library (public)
+export async function getResources(params = {}) {
+  // Send only filled-in filters: the backend filters on any param that is present
+  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== ''))
+  const res = await api.get('/api/v1/resources', { params: clean })
+  return res.data
+}
+
+export async function getResource(id) {
+  const res = await api.get(`/api/v1/resources/${id}`)
+  return res.data
+}
+
+export async function downloadResource(id) {
+  const res = await api.get(`/api/v1/resources/${id}/download`)
+  return res.data
+}

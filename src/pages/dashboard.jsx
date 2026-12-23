@@ -324,13 +324,13 @@ export default function Dashboard() {
             <div className="dash-card">
               <h3>Quick actions</h3>
               <div className="dash-qa">
-                <button type="button" disabled>Browse resources</button>
+                <button type="button" onClick={() => navigate('/library')}>Browse resources</button>
                 <button type="button" disabled>Upload material</button>
                 <button type="button" disabled>Request past question</button>
                 <button type="button" disabled>My bookmarks</button>
               </div>
               <p style={{ fontSize: 11, color: 'var(--mute)', marginTop: 12 }}>
-                These unlock when the resource module is ready.
+                The other actions are coming soon.
               </p>
             </div>
 
